@@ -242,13 +242,7 @@ func main() {
     authMiddleware := requireAuth(jwtSecret)
 
     // Health check
-    router.GET("/", func(c *gin.Context) {
-
-        c.JSON(200, gin.H{
-            "message": "Live Polling Backend is running",
-            "status":  "success",
-        })
-    })
+    registerFrontend(router)
 
     // Get logged-in user's own polls
     router.GET("/api/polls", authMiddleware, func(c *gin.Context) {
@@ -935,7 +929,7 @@ func main() {
         port = "8080"
     }
 
-    if err := router.Run("127.0.0.1:" + port); err != nil {
+    if err := router.Run(":" + port); err != nil {
         log.Fatal("Backend server failed:", err)
     }
 }
